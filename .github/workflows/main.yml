@@ -2,8 +2,16 @@ name: Template Automatisation
 
 on:
  workflow_dispatch:
+ push:
+env:
+ repo_name:
 
 jobs:
+  rename-folder:
+    runs-on: [ubuntu-latest]
+    
     steps:
-    runs-on: [self-hosted]
-     - run: echo "${{ github.repository }}"
+      - name: affichage
+        run: |
+          repo_name=${{ github.repository.name }}
+          mv _REPO_NAME_ $repo_name
